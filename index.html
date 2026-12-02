@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전통혼례에 초대합니다</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="문을 열고 저희 혼례에 들어와 주세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전통혼례에 초대합니다">
+<meta property="og:description" content="문을 열고 저희 혼례에 들어와 주세요.">
+<meta property="og:image" content="https://wojacada.github.io/wedding/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 고요하고 단정한 잔칫날 저녁, 설렘은 불빛으로만
+   IDEA: 한옥 대청의 띠살문 두 짝 — 창호지 너머 촛불이 일렁이다 문이 안쪽으로 열림
+   PICTURE: 기와 처마, 회벽, 청사초롱 한 쌍, 띠살문, 댓돌 위로 쏟아지는 빛
+   COLOUR and TYPE: 해 질 녘 쪽빛 + 회벽 + 소나무 결 + 청홍 / Gowun Batang, 囍은 Noto Serif KR
+   LAYOUT: 휴대전화 세로 한 화면, 문이 열리면 방 안으로 들어가며 초대장 등장 */
+:root{color-scheme:dark;--sky:#1c2340;--sky2:#3a3358;--wall:#ece2cc;--wood:#5a321c;--woodD:#38200f;
+ --red:#b3262d;--blue:#1f4e8c;--gold:#e8b85a;--paper:#f5ecd6;--ink:#2a1d14;--W:min(100vw,60svh)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 70% at 50% 0%,var(--sky2),var(--sky) 60%,#12162a);color:var(--ink);
+ font:16px/1.6 "Gowun Batang",serif;overflow:hidden;display:grid;place-items:center}
+.scene{position:relative;width:var(--W);height:calc(var(--W)*1.6);max-height:100svh;
+ transition:transform 1.6s cubic-bezier(.55,0,.25,1),opacity 1.2s ease 0.5s;transform-origin:50% 45.4%}
+.scene.enter{transform:scale(3.4);opacity:0}
+.u{position:absolute}
+.wall{left:-300%;width:700%;top:11%;height:61%;background:
+ linear-gradient(#0000 0 92%,#cbbd9f 92% 93%,#0000 93%),var(--wall)}
+.post{top:11%;height:61%;width:calc(var(--W)*.055);background:linear-gradient(90deg,#4a2a17,#6e4128 45%,#4a2a17)}
+.post.a{left:3%}.post.b{right:3%}
+.beam{left:-300%;width:700%;top:15.5%;height:calc(var(--W)*.04);background:linear-gradient(#6e4128,#4a2a17)}
+.base{left:-300%;width:700%;top:70%;height:5%;background:repeating-linear-gradient(90deg,#8d8779 0 calc(var(--W)*.16),#7a7466 0 calc(var(--W)*.165))}
+.ground{left:-300%;width:700%;top:75%;bottom:-40%;background:linear-gradient(#3b3428,#231f19)}
+.roof{left:-300%;width:700%;top:0;height:16%}
+.roof svg{width:100%;height:100%;display:block}
+.frame{left:13.5%;width:73%;top:20.4%;height:calc(var(--W)*.803*1);background:linear-gradient(#5e3520,#3e2211);
+ border-radius:2px;box-shadow:0 calc(var(--W)*.02) calc(var(--W)*.04) #0006}
+.door{left:16%;width:68%;top:22%;aspect-ratio:400/440;overflow:hidden;perspective:calc(var(--W)*1.6);
+ background:#2a160b}
+.room{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,#ffe7ad,#f0b85c 45%,#9a5a24 100%);
+ display:grid;place-items:center;opacity:.25;transition:opacity 1.6s ease}
+.room .h{font:700 calc(var(--W)*.2)/1 "Noto Serif KR",serif;color:var(--red);text-shadow:0 0 calc(var(--W)*.04) #fff6}
+.room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#7a4520,#5a3016)}
+.leaf{position:absolute;top:0;width:50%;height:100%;transition:transform 2.2s cubic-bezier(.6,.02,.2,1),filter 2.2s;will-change:transform}
+.leaf svg{width:100%;height:100%;display:block}
+.leaf.l{left:0;transform-origin:0 50%}.leaf.r{right:0;transform-origin:100% 50%}
+.leaf.r svg{transform:scaleX(-1)}
+.open .leaf.l{transform:rotateY(78deg);filter:brightness(.5)}
+.open .leaf.r{transform:rotateY(-78deg);filter:brightness(.5)}
+.open .room{opacity:1}
+.flick{animation:flick 2.6s infinite ease-in-out}
+@keyframes flick{0%,100%{opacity:.15}30%{opacity:.4}55%{opacity:.22}75%{opacity:.36}}
+.spill{left:10%;width:80%;top:68.6%;height:12%;background:linear-gradient(#ffd98acc,#ffd98a00);
+ clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.8s ease .4s;mix-blend-mode:screen}
+.open .spill{opacity:.85}
+.step{left:20%;width:60%;top:71%;height:4.5%;border-radius:40% 40% 8px 8px/30% 30% 8px 8px;
+ background:linear-gradient(#a49d8c,#6f6a5d);box-shadow:0 6px 10px #0007}
+.lan{top:17.2%;width:12.5%;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+.lan.a{left:0.6%}.lan.b{right:0.6%;animation-delay:-2s}
+.lan svg{width:100%;display:block;overflow:visible}
+@keyframes sway{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.hint{left:0;right:0;top:82%;text-align:center;color:#f2e6c8;font-size:clamp(15px,calc(var(--W)*.042),18px);
+ letter-spacing:.06em;animation:pulse 2s infinite;transition:opacity .6s}
+.hint small{display:block;font-size:13px;opacity:.7;letter-spacing:0}
+.open~.hint,.scene.open .hint{opacity:0}
+@keyframes pulse{50%{opacity:.55}}
+.tap{position:absolute;inset:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+
+.invite{position:fixed;inset:0;display:grid;place-items:center;padding:24px 16px;opacity:0;pointer-events:none;
+ transition:opacity 1.2s ease;background:radial-gradient(90% 70% at 50% 40%,#fff6df,var(--paper) 55%,#e9d9b4)}
+.invite.show{opacity:1;pointer-events:auto}
+.card{width:min(100%,400px);text-align:center;padding:clamp(28px,7vw,44px) 22px;position:relative;
+ border-top:3px solid var(--red);border-bottom:3px solid var(--blue);transform:translateY(16px);transition:transform 1.4s ease .2s}
+.invite.show .card{transform:none}
+.card .h{font:700 clamp(64px,22vw,96px)/1 "Noto Serif KR",serif;color:var(--red);margin-bottom:14px}
+.card .lead{font-size:17px;margin:0 0 22px;color:#4a3626;text-wrap:balance}
+.names{font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.35;margin:0 0 20px}
+.names i{font-style:normal;display:inline-block}.names span{display:block;font-size:14px;font-weight:400;color:#7a6450;letter-spacing:.04em}
+.names b{color:var(--red);font-weight:700;padding:0 .5em;vertical-align:-.1em}
+.when{margin:0;font-size:16px;color:#3b2a1c}
+.when strong{white-space:nowrap}
+.note{font-size:13px;color:#8a7660;margin:22px 0 0}
+.again{margin-top:18px;min-height:44px;padding:0 22px;border-radius:22px;border:1.5px solid #3b2a1c;background:none;
+ font:inherit;font-size:15px;color:#3b2a1c;cursor:pointer}
+.again:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="wood" x1="0" x2="1">
+   <stop offset="0" stop-color="#6e4027"/><stop offset=".5" stop-color="#7c4a2d"/><stop offset="1" stop-color="#56301b"/>
+  </linearGradient>
+  <radialGradient id="paper" cx="1" cy=".45" r="1.1">
+   <stop offset="0" stop-color="#fff4d4"/><stop offset=".6" stop-color="#f1dfb4"/><stop offset="1" stop-color="#d9bd86"/>
+  </radialGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+ </defs>
+</svg>
+
+<main class="scene" id="scene">
+ <div class="u ground"></div>
+ <div class="u wall"></div>
+ <div class="u roof" id="roof"></div>
+ <div class="u beam"></div>
+ <div class="u post a"></div><div class="u post b"></div>
+ <div class="u base"></div>
+ <div class="u frame"></div>
+ <div class="u door" id="door">
+  <div class="room"><div class="h">囍</div></div>
+  <div class="leaf l" id="leafL"></div>
+  <div class="leaf r" id="leafR"></div>
+ </div>
+ <div class="u spill"></div>
+ <div class="u step"></div>
+ <div class="u lan a" id="lanA"></div>
+ <div class="u lan b" id="lanB"></div>
+ <p class="u hint" id="hint">문을 살짝 눌러 주세요<small>잠시 후 저절로 열립니다</small></p>
+ <button class="tap" id="tap" aria-label="문 열기"></button>
+</main>
+
+<section class="invite" id="invite" aria-live="polite">
+ <div class="card">
+  <div class="h" aria-hidden="true">囍</div>
+  <p class="lead">저희 두 사람이 전통 혼례로<br>새로운 길을 함께 걷고자 합니다</p>
+  <p class="names"><i><span>신랑</span>김도윤</i><b>·</b><i><span>신부</span>이서연</i></p>
+  <p class="when"><strong>2027년 4월 17일 토요일</strong> <strong>낮 12시</strong><br>소담재 한옥 마당</p>
+  <p class="note">이름·날짜·장소는 예시입니다</p>
+  <button class="again" id="again">문 다시 열어 보기</button>
+ </div>
+</section>
+
+<script>
+{
+ const $=id=>document.getElementById(id);
+ // 띠살문 한 짝
+ const vx=Array.from({length:13},(_,i)=>16+(i+1)*12);
+ const hy=[30,36,42,48,152,158,164,170,264,270,276,282];
+ const leaf=`<svg viewBox="0 0 200 440" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="200" height="440" fill="url(#wood)"/>
+  <rect x="16" y="16" width="168" height="282" fill="url(#paper)"/>
+  <rect class="flick" x="16" y="16" width="168" height="282" fill="url(#glow)"/>
+  ${vx.map(x=>`<rect x="${x-1.6}" y="16" width="3.2" height="282" fill="#5a321c"/>`).join('')}
+  ${hy.map(y=>`<rect x="16" y="${y-1.6}" width="168" height="3.2" fill="#5a321c"/>`).join('')}
+  <rect x="16" y="16" width="168" height="282" fill="none" stroke="#2f1a0e" stroke-width="2.5"/>
+  <rect x="0" y="298" width="200" height="22" fill="#4e2b18"/>
+  <rect x="0" y="298" width="200" height="2" fill="#8a5636"/>
+  <rect x="22" y="326" width="156" height="98" fill="url(#wood)" stroke="#3a2112" stroke-width="3"/>
+  <path d="M100 340 L150 375 L100 410 L50 375Z" fill="none" stroke="#3a2112" stroke-width="3"/>
+  <circle cx="100" cy="375" r="13" fill="none" stroke="#3a2112" stroke-width="3"/>
+  <circle cx="100" cy="375" r="4" fill="#3a2112"/>
+  <circle cx="183" cy="309" r="7" fill="#b8923f" stroke="#7a5a1e" stroke-width="1.5"/>
+  <circle cx="183" cy="327" r="12" fill="none" stroke="#d4ac55" stroke-width="3.5"/>
+  <circle cx="183" cy="327" r="12" fill="none" stroke="#7a5a1e" stroke-width="1" transform="translate(.8 .8)" opacity=".6"/>
+  <rect x="1.5" y="1.5" width="197" height="437" fill="none" stroke="#2a170c" stroke-width="3"/>
+ </svg>`;
+ $('leafL').innerHTML=leaf; $('leafR').innerHTML=leaf;
+
+ // 청사초롱
+ const lan=`<svg viewBox="0 0 60 150" aria-hidden="true">
+  <line x1="30" y1="-40" x2="30" y2="20" stroke="#2a1a0e" stroke-width="2"/>
+  <ellipse cx="30" cy="62" rx="40" ry="44" fill="url(#glow)" opacity=".55"/>
+  <rect x="17" y="18" width="26" height="7" rx="2" fill="#3a2a1a"/>
+  <rect x="6" y="34" width="48" height="52" rx="9" fill="#c22a30"/>
+  <rect x="8" y="24" width="44" height="15" rx="6" fill="#244f91"/>
+  <rect x="8" y="81" width="44" height="15" rx="6" fill="#244f91"/>
+  <ellipse cx="30" cy="60" rx="15" ry="18" fill="#ffd27a" opacity=".45"/>
+  <rect x="17" y="96" width="26" height="6" rx="2" fill="#3a2a1a"/>
+  ${[24,27,30,33,36].map(x=>`<line x1="30" y1="102" x2="${x}" y2="140" stroke="#c22a30" stroke-width="1.6"/>`).join('')}
+ </svg>`;
+ $('lanA').innerHTML=lan; $('lanB').innerHTML=lan;
+
+ // 기와 처마 + 서까래
+ const tiles=Array.from({length:110},(_,i)=>`<circle cx="${i*16+8}" cy="38" r="7" fill="#3b3f47" stroke="#22252b" stroke-width="1.5"/>`).join('');
+ const rafters=Array.from({length:110},(_,i)=>`<circle cx="${i*16+8}" cy="54" r="5.2" fill="#2f6b52"/><circle cx="${i*16+8}" cy="54" r="2.2" fill="#c0392b"/>`).join('');
+ $('roof').innerHTML=`<svg viewBox="0 0 1760 64" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 0H1760V38H0Z" fill="#2c2f36"/>
+  ${Array.from({length:88},(_,i)=>`<rect x="${i*20+2}" y="0" width="14" height="36" fill="#363a42"/>`).join('')}
+  ${tiles}<rect x="0" y="46" width="1760" height="16" fill="#4a2a17"/>${rafters}</svg>`;
+
+ const scene=$('scene'),inv=$('invite');
+ let timers=[],opened=false;
+ const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+ const open=()=>{
+  if(opened)return; opened=true; clear();
+  scene.classList.add('open');
+  timers.push(setTimeout(()=>scene.classList.add('enter'),2000));
+  timers.push(setTimeout(()=>inv.classList.add('show'),2900));
+ };
+ const reset=()=>{
+  clear(); opened=false; inv.classList.remove('show');
+  scene.classList.remove('enter','open');
+  timers.push(setTimeout(open,2600));
+ };
+ $('tap').addEventListener('click',open);
+ $('again').addEventListener('click',reset);
+ timers.push(setTimeout(open,2600));
+}
+</script>
+</body>
+</html>
